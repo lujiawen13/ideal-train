@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>陆嘉雯的K-Pop博客 | 学号13</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 临时样式确保按钮明显 */
+        .test-btn {
+            background: #ff4444 !important;
+            color: white !important;
+            border: 3px solid yellow !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <a href=" " class="logo">🎵 陆嘉雯的K-Pop空间</a >
+        <div class="nav-links">
+            <a href="#" onclick="showMessage('首页')">首页</a >
+            <a href="#" onclick="showMessage('音乐推荐')">音乐推荐</a >
+            <a href="#" onclick="showMessage('追星日记')">追星日记</a >
+            <a href="#" onclick="showMessage('关于我')">关于我</a >
+        </div>
+    </div>
+
+    <!-- 头部横幅 -->
+    <div class="header">
+        <div class="banner-img"></div>
+        <div class="header-text">
+            <h1>Hello, K-Pop World!</h1>
+            <p>信息安全专业 · 学号13 · K-Pop狂热爱好者</p >
+            <p>2025年，用代码记录热爱 ✨</p >
+        </div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <div class="container">
+        <!-- 左侧：博客文章 -->
+        <div class="main-content">
+            <!-- 文章1 -->
+            <article class="post">
+                <div class="post-img img-concert" onclick="showMessage('演唱会图片')"></div>
+                <h2>🎤 2025年最期待的K-Pop演唱会前瞻</h2>
+                <p class="post-meta">发布日期：2025年1月3日 | 标签：<span class="tag">音乐</span> <span class="tag">演唱会</span></p >
+                <p>作为信息安全专业的学生，除了写代码，最大的快乐就是规划追星行程了！2025年已经有不少组合宣布了世界巡演计划，从NEWJEANS到LE SSERAFIM，从IVE到Stray Kids，每一场都让人期待！</p >
+                <button class="read-btn" onclick="readArticle('2025年最期待的K-Pop演唱会前瞻')">阅读全文 →</button>
+            </article>
+
+            <!-- 文章2 -->
+            <article class="post">
+                <div class="post-img img-coding" onclick="showMessage('编程与音乐分析')"></div>
+                <h2>💻 如何用Python分析音乐节目投票数据？</h2>
+                <p class="post-meta">发布日期：2024年12月28日 | 标签：<span class="tag">编程</span> <span class="tag">数据分析</span> <span class="tag">K-Pop</span></p >
+                <p>将专业与爱好结合！这篇博客分享了我写的一个Python脚本，用于分析《音乐银行》等节目的投票趋势。涉及到数据爬取（合法范围内）、清洗和可视化，展示了信息安全专业学生的技术应用。</p >
+                <button class="read-btn" onclick="readArticle('如何用Python分析音乐节目投票数据？')">阅读全文 →</button>
+            </article>
+        </div>
+
+        <!-- 右侧：侧边栏 -->
+        <div class="sidebar">
+            <!-- 关于我 -->
+            <div class="card">
+                <div class="profile-img" onclick="showMessage('这是我的头像')"></div>
+                <h3>👧 关于我</h3>
+                <p><strong>陆嘉雯</strong></p >
+                <p>信息安全专业学生</p >
+                <p>学号末两位：13</p >
+                <p>热爱K-Pop、前端开发、网络安全</p >
+                <p style="color:#ff4444; font-weight:bold; margin-top:10px;">✅ 所有按钮功能已测试可用</p >
+            </div>
+
+            <!-- 最爱组合 -->
+            <div class="card">
+                <h3>❤️ 2025年最爱组合</h3>
+                <ul class="group-list">
+                    <li onclick="likeGroup('NEWJEANS')"><span class="group-icon">🎤</span> NEWJEANS</li>
+                    <li onclick="likeGroup('LE SSERAFIM')"><span class="group-icon">🌟</span> LE SSERAFIM</li>
+                    <li onclick="likeGroup('IVE')"><span class="group-icon">✨</span> IVE</li>
+                    <li onclick="likeGroup('SEVENTEEN')"><span class="group-icon">🎭</span> SEVENTEEN</li>
+                    <li onclick="likeGroup('Stray Kids')"><span class="group-icon">🔥</span> Stray Kids</li>
+                </ul>
+                <p style="font-size:12px; color:#888; margin-top:10px;">点击组合名字试试</p >
+            </div>
+
+            <!-- 访客计数器 - 重点修改部分 -->
+            <div class="card">
+                <h3>👀 访客计数器</h3>
+                <p id="visitor-count" style="font-size:28px; color:#ff4444; font-weight:bold;">加载中...</p >
+                
+                <div class="counter-box">
+                    <!-- 确保onclick正确 -->
+                    <button onclick="addVisitor()" id="add-btn" class="test-btn">➕ 点我增加计数</button>
+                    <button onclick="resetCounter()" id="reset-btn">🔄 重置计数器</button>
+                </div>
+                
+                <p class="counter-note" id="counter-message">点击上面按钮测试功能</p >
+                
+                <!-- 测试按钮 -->
+                <div style="margin-top:15px; padding:10px; background:#f0f0f0; border-radius:5px;">
+                    <p style="font-size:12px; color:#666; margin-bottom:5px;">测试按钮功能：</p >
+                    <button onclick="testAllButtons()" style="background:#44aa44; color:white; padding:5px 10px; border:none; border-radius:3px; font-size:12px;">测试所有按钮</button>
+                    <button onclick="showMessage('测试成功！')" style="background:#4444ff; color:white; padding:5px 10px; border:none; border-radius:3px; font-size:12px; margin-left:5px;">测试消息</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+     
